@@ -7,9 +7,11 @@
 </div>
 
 <p align="center">
-  <a href="https://azx030512.github.io/papers/upp/"><strong>Project page</strong></a> &nbsp;·&nbsp;
   <a href='https://arxiv.org/abs/2507.18997'><img src='https://img.shields.io/badge/Arxiv-2507.18997-A42C25.svg?logo=arXiv'></a>
-  <a href="https://huggingface.co/zxAi/UPP">Model card</a> &nbsp;·&nbsp; <a href="https://huggingface.co/papers/2507.18997">HF Papers</a>
+  <a href="https://github.com/zhoujiahuan1991/ICCV2025-UPP"><img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2Fzhoujiahuan1991%2FICCV2025-UP&label=UPP&icon=github&color=%230a58ca&message=&style=flat&tz=UTC"></a>
+  <a href="https://azx030512.github.io/papers/upp/"><img src="https://img.shields.io/badge/Project-Page-4285F4.svg?logo=googlechrome&amp;logoColor=white" alt="Project Page"></a>
+  <a href="https://huggingface.co/zxAi/UPP"><img src="https://img.shields.io/badge/Model-Card-FFD21E.svg?logo=huggingface" alt="Hugging Face Model Card"></a>
+  <a href="https://huggingface.co/papers/2507.18997"><img src="https://img.shields.io/badge/HF-Papers-FFD21E.svg?logo=huggingface" alt="Hugging Face Papers"></a>
 </p>
 
 <div align="center">
