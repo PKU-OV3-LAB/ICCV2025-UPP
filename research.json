@@ -1,0 +1,124 @@
+{
+  "title": "UPP: Unified Point-Level Prompting for Robust Point Cloud Analysis",
+  "authors": [
+    "Zixiang Ai",
+    "Zhenyu Cui",
+    "Yuxin Peng",
+    "Jiahuan Zhou"
+  ],
+  "venue": "ICCV 2025",
+  "publication": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+  "year": 2025,
+  "pages": "27359–27368",
+  "doi": "10.1109/ICCV51701.2025.02540",
+  "arxiv": "2507.18997",
+  "abstract": "Pre-trained point cloud analysis models have shown promising advancements in various downstream tasks, yet their effectiveness is typically suffering from low-quality point cloud (i.e., noise and incompleteness), which is a common issue in real scenarios due to casual object occlusions and unsatisfactory data collected by 3D sensors. To this end, existing methods focus on enhancing point cloud quality by developing dedicated denoising and completion models. However, due to the isolation between the point cloud enhancement and downstream tasks, these methods fail to work in various real-world domains. In addition, the conflicting objectives between denoising and completing tasks further limit the ensemble paradigm to preserve critical geometric features. To tackle the above challenges, we propose a unified point-level prompting method that reformulates point cloud denoising and completion as a prompting mechanism, enabling robust analysis in a parameter-efficient manner. We start by introducing a Rectification Prompter to adapt to noisy points through the predicted rectification vector prompts, effectively filtering noise while preserving intricate geometric features essential for accurate analysis. Sequentially, we further incorporate a Completion Prompter to generate auxiliary point prompts based on the rectified point clouds, facilitating their robustness and adaptability. Finally, a Shape-Aware Unit module is exploited to efficiently unify and capture the filtered geometric features for the downstream point cloud analysis. Extensive experiments on four datasets demonstrate the superiority and robustness of our method when handling noisy and incomplete point cloud data against existing state-of-the-art methods.",
+  "publication_record": "https://openaccess.thecvf.com/content/ICCV2025/html/Ai_UPP_Unified_Point-Level_Prompting_for_Robust_Point_Cloud_Analysis_ICCV_2025_paper.html",
+  "code": "https://github.com/PKU-OV3-LAB/ICCV2025-UPP",
+  "keywords": [
+    "point cloud analysis",
+    "noisy point clouds",
+    "incomplete point clouds",
+    "point cloud denoising",
+    "point cloud completion",
+    "parameter-efficient fine-tuning",
+    "3D part segmentation"
+  ],
+  "bibtex": "https://azx030512.github.io/papers/upp/citation.bib",
+  "results": "https://azx030512.github.io/papers/upp/data/results.json",
+  "evidence": "https://azx030512.github.io/papers/upp/data/evidence.json",
+  "source_passages": "https://azx030512.github.io/papers/upp/data/passages.json",
+  "pretrained_backbones": [
+    {
+      "name": "Point-MAE",
+      "url": "https://github.com/Pang-Yatian/Point-MAE/releases/download/main/pretrain.pth"
+    },
+    {
+      "name": "ReCon",
+      "url": "https://drive.google.com/file/d/1L-TlZUi7umBCDpZW-1F0Gf4X-9Wvf_Zo/view?usp=share_link"
+    },
+    {
+      "name": "Point-FEMAE",
+      "url": "https://drive.google.com/drive/folders/1q0A-yXC1fmKKg38fbaqIxM79lvXpj4AO?usp=drive_link"
+    }
+  ],
+  "datasets": [
+    "ModelNet40",
+    "ShapeNet55",
+    "ScanObjectNN OBJ_ONLY",
+    "ShapeNetPart"
+  ],
+  "supplement": "https://openaccess.thecvf.com/content/ICCV2025/supplemental/Ai_UPP_Unified_Point-Level_ICCV_2025_supplemental.pdf",
+  "project": "https://azx030512.github.io/papers/upp/",
+  "arxiv_url": "https://arxiv.org/abs/2507.18997",
+  "hugging_face_model_card": "https://huggingface.co/zxAi/UPP",
+  "hugging_face_papers": "https://huggingface.co/papers/2507.18997",
+  "weight_availability": "The repository links upstream Point-MAE, ReCon and Point-FEMAE backbone weights. Its downstream commands also require prompter checkpoints. Those files are not in the published checkout. This card hosts documentation only, not trained UPP weights.",
+  "selected_results": {
+    "table": "Table 1",
+    "source": "https://azx030512.github.io/papers/upp/paper.pdf#page=6",
+    "protocol": "Overall accuracy (%), no test-time voting; 25% point removal, 24 outliers and 64 surface-noise points.",
+    "cols": [
+      "backbone",
+      "method",
+      "trainable_M",
+      "GFLOPs",
+      "Noisy_ModelNet40_OA",
+      "Noisy_ShapeNet55_OA"
+    ],
+    "rows": [
+      [
+        "Point-MAE",
+        "full fine-tuning",
+        22.1,
+        4.8,
+        89.42,
+        88.13
+      ],
+      [
+        "Point-MAE",
+        "UPP",
+        1.4,
+        6.5,
+        92.95,
+        90.4
+      ],
+      [
+        "ReCon",
+        "full fine-tuning",
+        43.6,
+        5.3,
+        89.67,
+        89.01
+      ],
+      [
+        "ReCon",
+        "UPP",
+        1.4,
+        6.5,
+        91.69,
+        89.68
+      ],
+      [
+        "Point-FEMAE",
+        "full fine-tuning",
+        27.4,
+        5.0,
+        89.59,
+        88.63
+      ],
+      [
+        "Point-FEMAE",
+        "UPP",
+        1.4,
+        6.5,
+        91.94,
+        90.08
+      ]
+    ]
+  },
+  "related_work": [
+    "https://azx030512.github.io/papers/gaprompt/",
+    "https://azx030512.github.io/papers/gaprompt-plus/"
+  ]
+}
